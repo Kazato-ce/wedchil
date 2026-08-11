@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Món Quà Bí Mật & Soi Đèn Pin Sinh Nhật</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #04040a;
+      --accent-gold: #ffd700;
+      --accent-pink: #ff65a3;
+      --accent-cyan: #00e5ff;
+      --accent-emerald: #00ffaa;
+      --current-glow: var(--accent-gold);
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --font-hand: 'Caveat', cursive;
+      --font-title: 'Dancing Script', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      font-family: var(--font-main);
+      color: #fff;
+    }
+
+    /* ==========================================
+       SCREEN 1: GIFT BOX & CHILL PHOTO INPUT SCREEN
+       ========================================== */
+    #gift-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at center, #181830 0%, #04040a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #gift-screen.hidden {
+      opacity: 0;
+      transform: scale(1.1);
+      pointer-events: none;
+    }
+
+    /* Aesthetic Glassmorphic Card Container */
+    .chill-card-wrapper {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 30px;
+      padding: 30px 24px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Chill Photo Frame */
+    .chill-photo-container {
+      position: relative;
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-pink), var(--accent-cyan));
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+      margin-bottom: 14px;
+      animation: floatGlow 3s infinite ease-in-out;
+      cursor: pointer;
+    }
+
+    .chill-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #04040a;
+      transition: transform 0.3s ease;
+    }
+
+    .chill-photo-container:hover .chill-photo {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0); box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4); }
+      50% { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(255, 101, 163, 0.6); }
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1a1a2e;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+      position: relative;
+      margin-bottom: 14px;
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid var(--accent-gold);
+      max-width: 320px;
+      line-height: 1.4;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.95) transparent;
+      display: block;
+      width: 0;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .gift-title {
+      font-family: var(--font-title);
+      font-size: 2.6rem;
+      color: var(--accent-gold);
+      margin: 4px 0 4px;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    }
+
+    .gift-subtitle {
+      font-size: 0.95rem;
+      color: #b0b0d0;
+      margin-bottom: 20px;
+      max-width: 360px;
+      line-height: 1.5;
+    }
+
+    .input-box-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 340px;
+      position: relative;
+      min-height: 140px;
+    }
+
+    .dob-input {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      border-radius: 50px;
+      border: 2px solid rgba(255, 215, 0, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      text-align: center;
+      outline: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    .dob-input:focus {
+      border-color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Dodging Runaway Button */
+    .btn-open-gift {
+      width: 100%;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #000;
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s;
+      position: relative;
+      z-index: 10;
+    }
+
+    .btn-open-gift:hover {
+      box-shadow: 0 15px 35px rgba(255, 215, 0, 0.6);
+    }
+
+    .error-msg {
+      color: var(--accent-pink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 4px;
+      min-height: 24px;
+      text-shadow: 0 0 10px rgba(255, 101, 163, 0.5);
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Fireworks canvas - Layer ABOVE Flashlight Mask (z-index: 50) so text/fireworks are ALWAYS crystal clear! */
+    #fireworks-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* ==========================================
+       SCREEN 2: FLASHLIGHT SPOTLIGHT REVEAL PAGE
+       ========================================== */
+    #birthday-screen {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: black;
+      overflow: hidden;
+    }
+
+    /* Secret Content Box Layer (z-index: 1 - Hidden under flashlight mask) */
+    #content-container {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #0a0a16 0%, #030307 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1;
+      overflow-y: auto;
+    }
+
+    .secret-box {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: relative;
+      backdrop-filter: blur(5px);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255, 215, 0, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1.secret-title {
+      font-family: var(--font-title);
+      font-size: 3.2rem;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+      line-height: 1.2;
+    }
+
+    .secret-message {
+      font-family: var(--font-hand);
+      font-size: 1.85rem;
+      line-height: 1.6;
+      color: #f0f0ff;
+      margin-bottom: 30px;
+      white-space: pre-line;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .interactive-grid {
+      display: flex;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .card-item {
+      max-width: 320px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 215, 0, 0.4);
+      border-radius: 20px;
+      padding: 22px 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+    }
+
+    .card-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--accent-gold);
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .card-icon {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: #d0d0f0;
+      margin-top: 4px;
+    }
+
+    /* Secret Corner Chil.jpg Zalo Icon - Fixed at corner of screen, hidden under flashlight mask! */
+    .corner-zalo-chil {
+      position: absolute;
+      bottom: 25px;
+      right: 25px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-cyan));
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.6);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .corner-zalo-chil:hover {
+      transform: scale(1.18) rotate(8deg);
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.9), 0 0 45px rgba(255, 215, 0, 0.7);
+    }
+
+    .corner-chil-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #04040a;
+    }
+
+    .corner-zalo-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      background: #0068ff;
+      color: #fff;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      border: 2px solid #04040a;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    /* Lighting Mask Canvas (z-index: 20 - Dark Mask over secret box & corner icon) */
+    #light-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .initial-hint {
+      position: fixed;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: rgba(255, 215, 0, 0.2);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 8px 24px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      pointer-events: none;
+      animation: pulseGlow 2s infinite alternate;
+      text-align: center;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.6; transform: translateX(-50%) scale(0.98); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.03); }
+    }
+
+    @media (max-width: 600px) {
+      h1.secret-title { font-size: 2.2rem; }
+      .secret-message { font-size: 1.4rem; }
+      .secret-box { padding: 25px 18px; }
+      .corner-zalo-chil { bottom: 15px; right: 15px; width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music Element -->
+  <audio id="bg-music" src="Nhac.mp3" loop preload="auto"></audio>
+
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Fireworks & Rising Text Layer (z-index: 50 - ALWAYS VISIBLE OVER DARKNESS) -->
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- SCREEN 1: GIFT BOX & CHILL PHOTO INPUT SCREEN -->
+  <div id="gift-screen">
+    <div class="chill-card-wrapper">
+      <div class="speech-bubble" id="speech-bubble">
+        Bấm nút bên dưới để mở quà bí mật nè! 🎁
+      </div>
+
+      <!-- User's Chil.jpg Avatar Frame (Bấm avatar mở nhanh nếu nhập đúng 12/08/2006!) -->
+      <div class="chill-photo-container" onclick="checkAvatarBypass()" title="Nhập đúng 12/08/2006 bấm vào đây để mở nhanh!">
+        <img src="Chil.jpg" alt="Chill Photo" class="chill-photo" id="mascot-avatar" />
+      </div>
+
+      <h1 class="gift-title">Món Quà Bí Mật</h1>
+      <p class="gift-subtitle">Nhập ngày sinh (hoặc ngày kỷ niệm) để mở khóa thông điệp bí mật bên trong:</p>
+      
+      <div class="input-box-wrap">
+        <input type="text" class="dob-input" id="dob-input" placeholder="Nhập ngày sinh (Ví dụ: 12/08)" onkeydown="if(event.key==='Enter') unlockGift()" />
+        <button class="btn-open-gift" id="btn-open-gift" onclick="unlockGift()">🔓 Mở Quà Ngay</button>
+        <div class="error-msg" id="error-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: FLASHLIGHT REVEAL WEBPAGE -->
+  <div id="birthday-screen">
+    <!-- Floating Hint -->
+    <div class="initial-hint" id="hint">
+      🔦 Rê chuột hoặc chạm ngón tay để bật đèn pin soi chữ!
+    </div>
+
+    <!-- Background Secret Content -->
+    <div id="content-container">
+      <div class="secret-box">
+        <span class="badge-tag" id="display-tag">✨ Thư Chúc Mừng Bí Mật ✨</span>
+        <h1 class="secret-title" id="display-title">Happy Birthday To You!</h1>
+        <p class="secret-message" id="display-message">
+          Chúc mừng sinh nhật bạn nha 🎂🌟
+          Chúc bạn tuổi mới luôn vui vẻ, may mắn và ngày càng yêu đời nha 
+          Cảm ơn bạn đã kiên tri tới đây lì dữ trời 😜
+          Ý là có thể bấm vào avatar là vào luôn á 😜
+        </p>
+
+        <div class="interactive-grid">
+          <div class="card-item" onclick="triggerCardAction('gift')">
+            <span class="card-icon">🎁</span>
+            <div class="card-title">Món Quà Nhỏ</div>
+            <div class="card-desc" id="gift-card-desc">Giỏi bấm đi!🔥</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secret Corner Zalo Chil Photo Icon (Fixed at bottom-right corner of screen, hidden under mask!) -->
+      <a href="https://zalo.me/0392904265" target="_blank" rel="noopener noreferrer" class="corner-zalo-chil" title="Bấm để mở Zalo Phong: 0392904265">
+        <img src="Chil.jpg" alt="Zalo Phong Chil Photo" class="corner-chil-img" />
+        <span class="corner-zalo-badge">💬</span>
+      </a>
+    </div>
+
+    <!-- Lighting Mask Canvas (Top Dark Mask Layer - z-index: 20) -->
+    <canvas id="light-canvas"></canvas>
+  </div>
+
+  <script>
+    /* ==========================================
+       36 CUSTOMIZABLE TAUNT MESSAGES
+       (BẠN TỰ SỬA LỜI TRÊU CHỌC TRONG DẤU " " TẠI ĐÂY)
+       ========================================== */
+    let correctDob = localStorage.getItem('hapy_correct_dob') || '';
+    let clickCount = 0;
+    const requiredClicks = 36;
+
+    // DANH SÁCH 36 LỜI TRÊU CHỌC (BẠN TỰ SỬA TẠI ĐÂY!)
+    const tauntData = [
+      "Haha lêu lêu! Hụt rồi nà~ 😜",
+      "Tưởng dễ bắt được tui sao? Nằm mơ đi nha! 😂",
+      "Nhanh tay hơn nữa xem nào! Chậm như rùa ấy~ 🐢💨",
+      "Cố lên! Sắp bắt được tui rồi đó 😏",
+      "Ủa vẫn kiên trì dữ vậy? Thôi lần tới tha cho đó! 🤪",
+      "Bắt hụt nữa rồi ha ha ha 🔥",
+      "Đâu dễ mở quà vậy đâu nha! 😜",
+      "Tay nhanh nữa lên xem nào! 🏃💨",
+      "Thử lại lần nữa đi đi đi nha~ ✨",
+      "Kiên trì vãi chưởng! 😂",
+      "Ủa vẫn bấm à? 🧠⚡",
+      "Vãi vẫn bấm à 💪",
+      "Con số 13 bí ẩn nề có khi nào 👻",
+      "Ơ tiếp nữa à! 🥳",
+      "Vẫn ở đây à! 🎈",
+      "Kiên trì dữ~ 😜",
+      "Cố lên cố lên! 💖",
+      "Sắp rồi cố lên! 🎉",
+      "Mắt mờ luôn rồi👀⚡",
+      "Cho thêm lửa nè 🔥",
+      "Thôi bỏ cuộc đi mà lở đâu 👏",
+      "Thôi cố thử đi 😜",
+      "Đây tới rồi hứa luôn🏃💨",
+      "Ha Ha bị lừu rồi 💪",
+      "Cố lên bạn ơi! 🌟",
+      "Hình như sắp tới rồi nè 🎯",
+      "Ê định bỏ cuộc à 💖",
+      "Thiệt sắp tới rồi nè  🔥",
+      "Sắp rồi tin tôi thêm sét nè⚡",
+      "Ơ kiên trì dữ! 🥳",
+      "Mấy lần cuối cùng nè hứa luôn! 😱",
+      "Hình như còn 1 lần nữa 🚀",
+      "Thêm tí nữa⚡",
+      "Chuẩn bị 🎁",
+      "Chịu bạn tôi kiên trì giữ! 🔥"
+    ];
+
+    function checkAvatarBypass() {
+      const inputVal = document.getElementById('dob-input').value.trim().replace(/\s+/g, '');
+      const errEl = document.getElementById('error-msg');
+      const bubble = document.getElementById('speech-bubble');
+
+      if (inputVal === '12/08/2006' || inputVal === '12/8/2006' || inputVal === '12/08') {
+        bubble.textContent = "Á chà! Biết đúng ngày sinh 12/08/2006 rồi nè! Đang mở quà VIP... 🚀✨";
+        errEl.style.display = 'none';
+        setTimeout(() => {
+          openGiftDirectly();
+        }, 400);
+      } else if (!inputVal) {
+        errEl.style.display = 'block';
+        errEl.textContent = '⚠️ Vui lòng nhập ngày sinh trước!';
+      } else {
+        errEl.style.display = 'block';
+        errEl.textContent = '⚠️ Mày là đứa nào mà dám nhập bậy bạ vô đây dữ vậy?';
+      }
+    }
+
+    function unlockGift() {
+      const inputVal = document.getElementById('dob-input').value.trim();
+      const errEl = document.getElementById('error-msg');
+      const btn = document.getElementById('btn-open-gift');
+      const bubble = document.getElementById('speech-bubble');
+
+      if (!inputVal) {
+        errEl.style.display = 'block';
+        errEl.textContent = '⚠️ Mày là đứa nào đó';
+        return;
+      }
+
+      clickCount++;
+      playPopTauntSound();
+
+      if (clickCount < requiredClicks) {
+        const maxOffset = 160;
+        const randomX = (Math.random() - 0.5) * maxOffset * 2;
+        const randomY = (Math.random() - 0.5) * (maxOffset * 0.8) * 2;
+
+        btn.style.transform = `translate(${randomX}px, ${randomY}px) scale(1.05)`;
+        btn.textContent = `🔓 Mở Quà Ngay`; // Giữ nguyên chữ nút, không hiện số đếm!
+
+        const currentTaunt = tauntData[clickCount - 1] || "Bắt hụt rồi nà~ 😜";
+        bubble.textContent = currentTaunt;
+
+        bubble.style.animation = 'none';
+        bubble.offsetHeight;
+        bubble.style.animation = 'popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+        errEl.style.display = 'none';
+      } else {
+        btn.style.transform = 'translate(0, 0) scale(1)';
+        btn.textContent = '🎉Rồi nhận quà nè';
+        btn.style.background = 'linear-gradient(135deg, #00ffaa, #00e5ff)';
+
+        bubble.textContent = "BẮT ĐƯỢC THẬT RỒI HẢ?! QUÁ ĐỈNH! 😱💥🎉";
+
+        setTimeout(() => {
+          openGiftDirectly();
+        }, 600);
+      }
+    }
+
+    function openGiftDirectly() {
+      playChimeSound();
+      launchConfetti();
+
+      const giftScreen = document.getElementById('gift-screen');
+      giftScreen.classList.add('hidden');
+
+      startMp3Music();
+
+      setTimeout(() => {
+        giftScreen.style.display = 'none';
+        const bdayScreen = document.getElementById('birthday-screen');
+        bdayScreen.style.display = 'block';
+        initLightingCanvas();
+      }, 700);
+    }
+
+    function startMp3Music() {
+      const audio = document.getElementById('bg-music');
+      if (audio) {
+        audio.play().catch(err => {
+          console.log("Autoplay waiting for user interaction:", err);
+          document.addEventListener('click', () => audio.play(), { once: true });
+          document.addEventListener('touchstart', () => audio.play(), { once: true });
+        });
+      }
+    }
+
+    /* Confetti Particle Animation */
+    function launchConfetti() {
+      const c = document.getElementById('confetti-canvas');
+      const cx = c.getContext('2d');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+
+      const colors = ['#ffd700', '#ff65a3', '#00e5ff', '#00ffaa', '#ffffff', '#ff9900'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: c.width / 2,
+        y: c.height / 2,
+        vx: (Math.random() - 0.5) * 16,
+        vy: (Math.random() - 0.8) * 16,
+        size: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        rSpeed: (Math.random() - 0.5) * 10
+      }));
+
+      let frame = 0;
+      function animateConfetti() {
+        cx.clearRect(0, 0, c.width, c.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.3;
+          p.rotation += p.rSpeed;
+
+          cx.save();
+          cx.translate(p.x, p.y);
+          cx.rotate((p.rotation * Math.PI) / 180);
+          cx.fillStyle = p.color;
+          cx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          cx.restore();
+        });
+
+        frame++;
+        if (frame < 120) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          cx.clearRect(0, 0, c.width, c.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    /* ==========================================
+       SMOOTH +5px STEP SCALING PER CLICK (STARTS AT 10px)
+       ========================================== */
+    let fwCanvas, fwCtx;
+    let textRockets = [];
+    let fwParticles = [];
+    let isFireworksLoopStarted = false;
+    let textStreakCount = 0;
+
+    function initFireworksCanvas() {
+      fwCanvas = document.getElementById('fireworks-canvas');
+      fwCtx = fwCanvas.getContext('2d');
+      fwCanvas.style.display = 'block';
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+      
+      window.addEventListener('resize', () => {
+        if (fwCanvas) {
+          fwCanvas.width = window.innerWidth;
+          fwCanvas.height = window.innerHeight;
+        }
+      });
+    }
+
+    // STARTS AT 10px ON CLICK 1, AND INCREASES BY +5px ON EVERY CLICK!
+    function spawnSingleGiantTextRocket() {
+      if (!fwCanvas) initFireworksCanvas();
+
+      textStreakCount++;
+
+      const colors = ['#ffd700', '#ff65a3', '#00e5ff', '#00ffaa', '#ffaa00', '#ffffff', '#ff007f'];
+      const textChoices = ["🎉 HAPPY DAY CHO YOU! 🎉", "✨ HAPPY DAY CHO YOU ✨", "💖 HAPPY DAY CHO YOU 💖"];
+      
+      const textStr = textChoices[Math.floor(Math.random() * textChoices.length)];
+      const startX = Math.random() * (fwCanvas.width * 0.4) + (fwCanvas.width * 0.3);
+      const targetY = Math.random() * (fwCanvas.height * 0.25) + (fwCanvas.height * 0.15);
+
+      // INCREASES BY +5px PER CLICK! (10px ➔ 15px ➔ 20px ➔ 25px ➔ 30px ...)
+      const fontSize = 10 + (textStreakCount - 1) * 5;
+      
+      // Particle count grows smoothly too!
+      const particleCount = 35 + (textStreakCount - 1) * 20;
+
+      textRockets.push({
+        text: textStr,
+        x: startX,
+        y: fwCanvas.height + 60,
+        targetY: targetY,
+        vy: -(Math.random() * 2 + 7),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        fontSize: fontSize,
+        particleCount: particleCount
+      });
+
+      if (!isFireworksLoopStarted) {
+        isFireworksLoopStarted = true;
+
+        function animationLoop() {
+          fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+          // 1. Render rising text rockets
+          for (let i = textRockets.length - 1; i >= 0; i--) {
+            const tr = textRockets[i];
+            tr.y += tr.vy;
+
+            fwCtx.save();
+            fwCtx.font = `900 ${tr.fontSize}px 'Plus Jakarta Sans', sans-serif`;
+            fwCtx.textAlign = 'center';
+            fwCtx.fillStyle = tr.color;
+            fwCtx.shadowColor = tr.color;
+            fwCtx.shadowBlur = Math.min(15 + textStreakCount * 4, 80);
+            fwCtx.fillText(tr.text, tr.x, tr.y);
+            fwCtx.restore();
+
+            // Explode when reaching target height
+            if (tr.y <= tr.targetY) {
+              const pCount = tr.particleCount || 40;
+              for (let p = 0; p < pCount; p++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * (5 + textStreakCount * 0.8) + 2;
+                fwParticles.push({
+                  x: tr.x,
+                  y: tr.y,
+                  vx: Math.cos(angle) * speed,
+                  vy: Math.sin(angle) * speed,
+                  alpha: 1,
+                  decay: Math.random() * 0.015 + 0.008,
+                  size: Math.random() * (2 + textStreakCount * 0.6) + 2,
+                  color: tr.color
+                });
+              }
+              playPopTauntSound();
+              textRockets.splice(i, 1);
+            }
+          }
+
+          // 2. Render bursting fireworks particles
+          for (let p = fwParticles.length - 1; p >= 0; p--) {
+            const pt = fwParticles[p];
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            pt.vy += 0.09;
+            pt.alpha -= pt.decay;
+
+            if (pt.alpha <= 0) {
+              fwParticles.splice(p, 1);
+            } else {
+              fwCtx.save();
+              fwCtx.globalAlpha = pt.alpha;
+              fwCtx.fillStyle = pt.color;
+              fwCtx.shadowColor = pt.color;
+              fwCtx.shadowBlur = 15;
+              fwCtx.beginPath();
+              fwCtx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+              fwCtx.fill();
+              fwCtx.restore();
+            }
+          }
+
+          requestAnimationFrame(animationLoop);
+        }
+        animationLoop();
+      }
+    }
+
+    /* ==========================================
+       FLASHLIGHT & CANVAS PHYSICS SETUP
+       ========================================== */
+    let canvas, ctx;
+    let width, height;
+    let targetPos = { x: 0, y: 0 };
+    let currentPos = { x: 0, y: 0 };
+    let isFlashlightOn = true;
+    let hasMoved = false;
+    let isCanvasInitialized = false;
+
+    const currentRadius = 150;
+    const colorRgb = '255, 215, 0';
+
+    let particles = [];
+
+    function initLightingCanvas() {
+      if (isCanvasInitialized) return;
+      isCanvasInitialized = true;
+
+      canvas = document.getElementById('light-canvas');
+      ctx = canvas.getContext('2d');
+
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      targetPos = { x: width / 2, y: height / 2 };
+      currentPos = { x: width / 2, y: height / 2 };
+
+      particles = Array.from({ length: 45 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2 + 1,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.5 + 0.2
+      }));
+
+      window.addEventListener('resize', () => {
+        if (!canvas) return;
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function handlePointerMove(x, y) {
+        targetPos.x = x;
+        targetPos.y = y;
+        if (!hasMoved) {
+          hasMoved = true;
+          const hint = document.getElementById('hint');
+          if (hint) hint.style.display = 'none';
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY));
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      function render() {
+        currentPos.x += (targetPos.x - currentPos.x) * 0.15;
+        currentPos.y += (targetPos.y - currentPos.y) * 0.15;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Pitch-black darkness mask (z-index: 20)
+        ctx.fillStyle = 'rgba(4, 4, 10, 0.98)';
+        ctx.fillRect(0, 0, width, height);
+
+        if (isFlashlightOn) {
+          // Circular spotlight mask cutout (reveals static secret box & corner Zalo icon underneath!)
+          ctx.save();
+          ctx.globalCompositeOperation = 'destination-out';
+
+          const r = currentRadius;
+          const grad = ctx.createRadialGradient(currentPos.x, currentPos.y, 0, currentPos.x, currentPos.y, r);
+          grad.addColorStop(0, 'rgba(0, 0, 0, 1)');
+          grad.addColorStop(0.7, 'rgba(0, 0, 0, 0.95)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(currentPos.x, currentPos.y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Lens flare ambient glow
+          ctx.save();
+          ctx.globalCompositeOperation = 'source-over';
+          const glowGrad = ctx.createRadialGradient(currentPos.x, currentPos.y, r * 0.6, currentPos.x, currentPos.y, r * 1.15);
+          glowGrad.addColorStop(0, `rgba(${colorRgb}, 0)`);
+          glowGrad.addColorStop(0.8, `rgba(${colorRgb}, 0.2)`);
+          glowGrad.addColorStop(1, `rgba(${colorRgb}, 0)`);
+
+          ctx.fillStyle = glowGrad;
+          ctx.beginPath();
+          ctx.arc(currentPos.x, currentPos.y, r * 1.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Sparkles inside spotlight beam
+          ctx.save();
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = width;
+            if (p.x > width) p.x = 0;
+            if (p.y < 0) p.y = height;
+            if (p.y > height) p.y = 0;
+
+            const dx = p.x - currentPos.x;
+            const dy = p.y - currentPos.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < r) {
+              const intensity = 1 - (dist / r);
+              ctx.fillStyle = `rgba(${colorRgb}, ${p.alpha * intensity * 1.5})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size * (1 + intensity * 0.5), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+          ctx.restore();
+        }
+
+        requestAnimationFrame(render);
+      }
+      render();
+    }
+
+    /* ==========================================
+       SYNTHESIZED AUDIO SFX
+       ========================================== */
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playPopTauntSound() {
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(300 + Math.random() * 200, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.08);
+
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    }
+
+    function playClickSound() {
+      initAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.05);
+
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+    }
+
+    function playChimeSound() {
+      initAudio();
+      if (!audioCtx) return;
+
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.1);
+
+        gain.gain.setValueAtTime(0, audioCtx.currentTime + idx * 0.1);
+        gain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + idx * 0.1 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.1 + 0.8);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(audioCtx.currentTime + idx * 0.1);
+        osc.stop(audioCtx.currentTime + idx * 0.1 + 0.8);
+      });
+    }
+
+    function triggerCardAction(type) {
+      playClickSound();
+      if (type === 'gift') {
+        spawnSingleGiantTextRocket();
+      }
+    }
+  </script>
+</body>
+</html>
